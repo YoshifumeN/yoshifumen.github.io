@@ -83,8 +83,8 @@ h1{font-size:26px}
 <div id="rows"></div>
 </div>
 <p class="note">応募資格や所属機関内締切は公式募集要項で確認してください。</p>
-<p class="updated">募集予告：住友財団・2027年度は<a href="https://sumitomo.or.jp/html/kankyo/kankyou.htm" target="_blank" rel="noopener noreferrer">4月15日募集開始予定</a>（締切未発表）。課題研究テーマ：<a href="https://sumitomo.or.jp/html/kankyo/kankyobosyukadai2027.htm" target="_blank" rel="noopener noreferrer">住友財団・2027年度課題研究</a>／<a href="https://www.af-info.or.jp/research/apply.html" target="_blank" rel="noopener noreferrer">旭硝子財団・2028年度採択分</a>（2027年6月募集情報公開予定）</p>
-<p class="updated">掲載情報：2026年に実施された公募／最終確認：2026年11月2日</p>
+<p class="updated">募集予告：<a href="https://www.jst.go.jp/souhatsu/" target="_blank" rel="noopener noreferrer">JST・創発的研究支援事業（第8期）</a>（2026年12月中旬～2027年1月下旬予定、具体的日付未発表）／<a href="https://tok-foundation.or.jp/topics/20260827" target="_blank" rel="noopener noreferrer">東京応化科学技術振興財団・研究費助成</a>（2027年1月4日～15日財団必着、学会推薦締切は別途。<a href="https://www.jsap.or.jp/grants" target="_blank" rel="noopener noreferrer">応用物理学会</a>は2026年12月15日締切）／<a href="https://nihonseimei-zaidan.or.jp/index.php?Itemid=294&amp;id=75&amp;option=com_content&amp;view=article" target="_blank" rel="noopener noreferrer">ニッセイ財団・環境問題研究助成</a>（2027年1月中旬募集開始予定）／住友財団・2027年度は<a href="https://sumitomo.or.jp/html/kankyo/kankyou.htm" target="_blank" rel="noopener noreferrer">4月15日募集開始予定</a>（締切未発表）。課題研究テーマ：<a href="https://sumitomo.or.jp/html/kankyo/kankyobosyukadai2027.htm" target="_blank" rel="noopener noreferrer">住友財団・2027年度課題研究</a>／<a href="https://www.af-info.or.jp/research/apply.html" target="_blank" rel="noopener noreferrer">旭硝子財団・2028年度採択分</a>（2027年6月募集情報公開予定）</p>
+<p class="updated">掲載情報：2026年に実施された公募／更新日：2026年11月30日</p>
 </main>
 <script>
 'use strict';
@@ -105,10 +105,15 @@ const grants=[
 {name:'旭硝子財団・サステイナブル（提案）',fiscalYear:2027,start:'2026-08-01',end:'2026-10-09',url:'https://www.af-info.or.jp/research/apply.html'},
 {name:'SMBC・シャカカチ RISE PROJECT',fiscalYear:2026,start:'2026-10-30',end:'2027-01-15',url:'https://www.smfg.co.jp/sustainability/sk-academic-research/entry/',note:'2027年1月15日23:59締切。年間最大500万円×原則4年。海外在住の大学研究者も応募可。推薦状と所属機関の承諾書が必要。'},
 {name:'日本水環境学会・クリタ賞国際発表助成',fiscalYear:2026,start:'2026-09-29',end:'2026-11-26',url:'https://jswe.or.jp/awards/kurita/kuritapresen.html',note:'応募資格：過去のクリタ賞受賞者・40歳未満（2026年4月1日時点）・学会会員等。再応募は要確認。'},
+{"name":"獺祭記念財団・水環境研究助成","fiscalYear":2027,"start":"2026-09-01","end":"2026-11-30","url":"https://dassai.or.jp/research-grant-application/","note":"11月30日財団必着。国内研究機関への所属等の条件は募集要項を確認。"},
+{"name":"ソルト・サイエンス研究財団","fiscalYear":2027,"start":"2026-10-25","end":"2026-11-25","url":"https://www.saltscience.or.jp/research/","note":"一般公募研究。国内所属等の条件あり。"},
+{"name":"大成学術財団・研究助成","fiscalYear":2027,"start":"2026-09-07","end":"2026-11-06","url":"https://taisei-foundation.or.jp/requirements/index.html"},
+{"name":"パロマ環境技術開発財団","fiscalYear":2027,"start":"2026-10-01","end":"2026-12-31","url":"https://www.paloma-kg-zaidan.or.jp/public-recruitment/","note":"日本在住で大学・研究機関に所属する研究者等が対象。"},
 {name:'河川基金・研究者部門',fiscalYear:2027,start:'2026-09-01',end:'2026-09-30',url:'https://www.kasen.or.jp/26160',note:'2026年11月24日への期限変更は学校・団体部門のみ。研究者部門は9月30日締切。'}
 ];
 const now=new Date();
-const asOf=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+const jpDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+const asOf=['year','month','day'].map(k=>jpDate.find(p=>p.type===k).value).join('-');
 const rows=document.getElementById('rows'),months=document.getElementById('months');
 for(let m=1;m<=12;m++){const el=document.createElement('span');el.textContent=m+'月';months.appendChild(el);}
 const calendarYear=2026;
@@ -131,7 +136,7 @@ bar.className='bar '+({'募集終了':'ended','募集中':'open','募集予定':
 if(g.start){
 const left=g.start.slice(0,4)<String(calendarYear)?0:pos(g.start);
 const spansNextYear=g.end.slice(0,4)>String(calendarYear);
-const right=spansNextYear?100:pos(g.end)+100/(12*31);
+const right=spansNextYear?100:Math.min(100,pos(g.end)+100/(12*new Date(Number(g.end.slice(0,4)),Number(g.end.slice(5,7)),0).getDate()));
 bar.style.left=left+'%';bar.style.width=Math.max(.4,right-left)+'%';
 if(spansNextYear)bar.classList.add('continues');
 }
